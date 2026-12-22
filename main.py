@@ -23,6 +23,7 @@ def serve() -> Path:
     plate = out / "entry.txt"
     plate.write_text(LINE + "\n", encoding="utf-8")
     assert plate.read_text(encoding="utf-8").strip() == LINE
+    assert "#" not in LINE and "http" not in LINE
     return plate
 
 
